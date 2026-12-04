@@ -1,0 +1,238 @@
+
+/* 基本設定 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74b9ff, #6c5ce7);
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+/* メインコンテナ */
+
+.container {
+    width: 100%;
+    max-width: 650px;
+
+    background: white;
+    border-radius: 25px;
+
+    padding: 35px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ヘッダー */
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #33495e;
+    font-size: 32px;
+}
+
+header p {
+    color: #888;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+/* 検索エリア */
+
+.search {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+
+    padding: 16px;
+
+    border: 2px solid #ddd;
+    border-radius: 12px;
+
+    font-size: 16px;
+    outline: none;
+
+    background-color: white;
+    color: #333;
+}
+
+.search input:focus {
+    border-color: #6c5ce7;
+}
+
+.search input::placeholder {
+    color: #aaa;
+}
+
+.search button {
+    flex-shrink: 0;
+
+    padding: 0 22px;
+
+    background-color: #6c5ce7;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.search button:hover {
+    background-color: #4834d4;
+}
+
+/* 天気表示エリア */
+
+#weather {
+    text-align: center;
+
+    padding: 30px 20px;
+
+    background-color: #f4f7ff;
+    border-radius: 18px;
+
+    min-height: 150px;
+}
+
+#weather h2 {
+    color: #34495e;
+    margin-bottom: 15px;
+}
+
+#weather h3 {
+    color: #555;
+    margin: 15px 0;
+}
+
+#weather p {
+    color: #666;
+    margin: 8px;
+}
+
+/* 現在の気温 */
+
+.temperature {
+    font-size: 65px;
+    color: #6c5ce7;
+    margin: 20px 0;
+}
+
+/* 湿度・風速 */
+
+.weather-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin: 25px 0;
+}
+
+/* 5日間の天気予報 */
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.forecast-item {
+    background-color: white;
+
+    padding: 15px 8px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.forecast-item p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+/* フッター */
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* タブレット・スマートフォン */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+        align-items: flex-start;
+    }
+
+    .container {
+        padding: 25px 18px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .forecast {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .temperature {
+        font-size: 55px;
+    }
+}
+
+/* 小さいスマートフォン */
+
+@media (max-width: 380px) {
+
+    .search {
+        flex-direction: column;
+    }
+
+    .search input {
+        width: 100%;
+    }
+
+    .search button {
+        width: 100%;
+        padding: 14px;
+    }
+
+}
